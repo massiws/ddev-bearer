@@ -11,4 +11,5 @@ services:
       com.ddev.approot: ${DDEV_APPROOT}
 
     volumes:
-      - ".:/tmp/scan"
+      - .:/tmp/scan
+      - ddev-global-cache:/mnt/ddev-global-cache
