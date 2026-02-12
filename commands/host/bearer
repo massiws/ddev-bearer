@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+## #ddev-generated: If you want to edit and own this file, remove this line.
+## Description: Execute Bearer Scan against source code with the provided parameters
+## Usage: bearer [command] [flags]
+## Example: "ddev bearer scan . --report privacy --scanner secrets --severity critical,high"
+
+bearer "$@"

@@ -3,4 +3,20 @@ name: bearer
 project_files:
   - docker-compose.bearer.yaml
 
-ddev_version_constraint: '>= v1.24.3'
+pre_install_actions:
+  - |
+    #ddev-description:Removing old config file
+    file="${DDEV_APPROOT}/.ddev/bearer/bearer.yml"
+    if grep -q '#ddev-generated' "${file}"; then
+      rm -f "${file}"
+    else
+      echo "${file} needs to be removed but has been modified by the user. Please check it and remove it"
+      exit 2
+    fi
+
+post_install_actions:
+  - | 
+    #ddev-description:Generating initial Bearer config file
+    bearer init
+
+ddev_version_constraint: '>= v1.24.10'
