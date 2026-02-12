@@ -5,14 +5,13 @@ project_files:
 
 pre_install_actions:
   - |
-    #ddev-description:Removing old config file
+    #ddev-description:Removing custom config file
     file="${DDEV_APPROOT}/.ddev/bearer/bearer.yml"
-    if grep -q '#ddev-generated' "${file}"; then
-      rm -f "${file}"
-    else
+    if [ -f "${file}" ] && ! grep -q '#ddev-generated' "${file}"; then 
       echo "${file} needs to be removed but has been modified by the user. Please check it and remove it"
       exit 2
     fi
+    rm -f "${file}"
 
 post_install_actions:
   - | 
