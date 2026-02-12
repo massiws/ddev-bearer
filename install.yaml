@@ -5,6 +5,12 @@ project_files:
 
 pre_install_actions:
   - |
+    #ddev-description:Ensure DDEV is running
+    if ! ddev describe -j >/dev/null 2>&1; then
+      echo "DDEV is not running for this project. Please run 'ddev start' and try again."
+      exit 2
+    fi
+  - |
     #ddev-description:Removing custom config file
     file="${DDEV_APPROOT}/.ddev/bearer/bearer.yml"
     if [ -f "${file}" ] && ! grep -q '#ddev-generated' "${file}"; then 
