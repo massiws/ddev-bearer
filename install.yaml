@@ -20,9 +20,8 @@ pre_install_actions:
     rm -f "${file}"
 
 post_install_actions:
-  - | 
-    #ddev-description:Generating initial config file
-    cd "${DDEV_APPROOT}"
-    ddev exec bearer init
+  - |
+    #ddev-description:Installation complete
+    echo "Bearer add-on installed successfully: please run 'ddev restart && ddev bearer init'"
 
 ddev_version_constraint: '>= v1.24.10'

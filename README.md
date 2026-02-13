@@ -17,11 +17,14 @@ Please refer to the [Bearer documentation](https://docs.bearer.com/reference/con
 ## Installation
 
 ```bash
+# Install the add-on
 ddev add-on get massiws/ddev-bearer
-ddev restart
+
+# Generate default Bearer configuration settings
+ddev restart && ddev bearer init
 ```
 
-After installation, make sure to commit the `.ddev` directory to version control.
+After installation, make sure to commit the `.ddev` directory and the `bearer.yml` file to version control.
 
 ## Usage
 
@@ -34,7 +37,8 @@ See Bearer documentation for a complete list of [commands](https://docs.bearer.c
 
 ## Advanced Customization
 
-You can create a `bearer.yml` file in the project root to customize Bearer behavior (see [docs](https://docs.bearer.com/reference/config/)). 
+The `bearer.yml` file in the project folder contains the default configuration settings: edit as you like to customize 
+Bearer behavior (see [docs](https://docs.bearer.com/reference/config/)). 
 
 Restart DDEV after making changes.
 
