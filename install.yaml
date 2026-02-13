@@ -1,7 +1,7 @@
-name: ddev-bearer
+name: bearer
 
 project_files:
-  - web-build/Dockerfile.ddev-bearer
+  - web-build/Dockerfile.bearer
 
 pre_install_actions:
   - |
@@ -22,6 +22,7 @@ pre_install_actions:
 post_install_actions:
   - |
     #ddev-description:Installation complete
+    chmod +x .ddev/commands/web/bearer
     echo "Bearer add-on installed successfully: please run `ddev restart && ddev bearer init`"
 
 removal_actions:
