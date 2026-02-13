@@ -1,7 +1,7 @@
-name: bearer
+name: ddev-bearer
 
 project_files:
-  - web-build/Dockerfile.bearer
+  - web-build/Dockerfile.ddev-bearer
 
 pre_install_actions:
   - |
@@ -12,7 +12,7 @@ pre_install_actions:
     fi
   - |
     #ddev-description:Removing custom config file
-    file="${DDEV_APPROOT}/.ddev/bearer/bearer.yml"
+    file="${DDEV_APPROOT}/bearer.yml"
     if [ -f "${file}" ] && ! grep -q '#ddev-generated' "${file}"; then 
       echo "${file} needs to be removed but has been modified by the user. Please check it and remove it"
       exit 2
@@ -22,6 +22,11 @@ pre_install_actions:
 post_install_actions:
   - |
     #ddev-description:Installation complete
-    echo "Bearer add-on installed successfully: please run 'ddev restart && ddev bearer init'"
+    echo "Bearer add-on installed successfully: please run `ddev restart && ddev bearer init`"
 
+removal_actions:
+  - |
+    #ddev-description:Removing Bearer add-on
+    rm -f "${DDEV_APPROOT}/bearer.yml"
+    rm -r "${DDEV_APPROOT}/.ddev/commands/web/bearer"
 ddev_version_constraint: '>= v1.24.10'
