@@ -1,0 +1,10 @@
+## #ddev-generated
+
+# Install Bearer from APT repositories
+RUN apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y ca-certificates apt-transport-https \
+  && update-ca-certificates \
+  && echo -e "Types: deb\nURIs: https://apt.fury.io/bearer/\nSuites: /\nTrusted: yes" > /etc/apt/sources.list.d/fury.sources \
+  && apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y bearer \
+  && rm -rf /var/lib/apt/lists/*
