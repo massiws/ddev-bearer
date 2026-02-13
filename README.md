@@ -7,41 +7,40 @@
 
 ## Overview
 
-This add-on integrates Bearer into your [DDEV](https://ddev.com/) project.
+[Bearer](https://github.com/bearer/bearer) CLI is a static application security testing (SAST) tool that scans your 
+source code and analyzes your data flows to discover, filter and prioritize security and privacy risks.
+
+This add-on integrates Bearer Scan Service into your [DDEV](https://ddev.com/) project.
+
+Please refer to the [Bearer documentation](https://docs.bearer.com/reference/config/) for a complete list of configuration options.
 
 ## Installation
 
 ```bash
+# Install the add-on
 ddev add-on get massiws/ddev-bearer
-ddev restart
+
+# Generate default Bearer configuration settings
+ddev restart && ddev bearer init
 ```
 
-After installation, make sure to commit the `.ddev` directory to version control.
+After installation, make sure to commit the `.ddev` directory and the `bearer.yml` file to version control.
 
 ## Usage
 
-| Command | Description |
-| ------- | ----------- |
-| `ddev describe` | View service status and used ports for Bearer |
-| `ddev logs -s bearer` | Check Bearer logs |
+| Command                                | Description                                 |
+|----------------------------------------|---------------------------------------------|
+| `ddev bearer [path] [command] [flags]` | Scan project for security and privacy risks |
+| `ddev logs -s bearer`                  | Check Bearer logs                           |
+
+See Bearer documentation for a complete list of [commands](https://docs.bearer.com/reference/commands) and [flags](https://docs.bearer.com/reference/commands/#bearer%20init-flags).
 
 ## Advanced Customization
 
-To change the Docker image:
+The `bearer.yml` file in the project folder contains the default configuration settings: edit as you like to customize 
+Bearer behavior (see [docs](https://docs.bearer.com/reference/config/)). 
 
-```bash
-ddev dotenv set .ddev/.env.bearer --bearer-docker-image="ddev/ddev-utilities:latest"
-ddev add-on get massiws/ddev-bearer
-ddev restart
-```
-
-Make sure to commit the `.ddev/.env.bearer` file to version control.
-
-All customization options (use with caution):
-
-| Variable | Flag | Default |
-| -------- | ---- | ------- |
-| `BEARER_DOCKER_IMAGE` | `--bearer-docker-image` | `ddev/ddev-utilities:latest` |
+Restart DDEV after making changes.
 
 ## Credits
 
