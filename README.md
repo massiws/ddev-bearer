@@ -30,8 +30,8 @@ After installation, make sure to commit the `.ddev` directory and the `bearer.ym
 
 | Command                                | Description                                 |
 |----------------------------------------|---------------------------------------------|
+| `ddev bearer`                          | Show help commands                          |
 | `ddev bearer [path] [command] [flags]` | Scan project for security and privacy risks |
-| `ddev logs -s bearer`                  | Check Bearer logs                           |
 
 See Bearer documentation for a complete list of [commands](https://docs.bearer.com/reference/commands) and [flags](https://docs.bearer.com/reference/commands/#bearer%20init-flags).
 
