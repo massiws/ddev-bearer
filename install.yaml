@@ -2,12 +2,14 @@ name: ddev-bearer
 
 project_files:
   - web-build/Dockerfile.ddev-bearer
+  - commands/web/bearer
 
 pre_install_actions:
   - |
-    #ddev-description:Ensure DDEV is running
-    if ! ddev describe -j >/dev/null 2>&1; then
-      echo "DDEV is not running for this project. Please run 'ddev start' and try again."
+    #ddev-description:Ensure DDEV project is running
+    STATUS=$(ddev describe -j 2>/dev/null | grep -o '"status":"[^"]*"' | head -1 | cut -d'"' -f4)
+    if [ "${STATUS}" != "running" ]; then
+      echo "DDEV is not running for this project (status: ${STATUS}). Please run 'ddev start' and try again."
       exit 2
     fi
   - |
@@ -22,7 +24,8 @@ pre_install_actions:
 post_install_actions:
   - |
     #ddev-description:Installation complete
-    echo "Bearer add-on installed successfully: please run `ddev restart && ddev bearer init`"
+    chmod +x "${DDEV_APPROOT}/.ddev/commands/web/bearer"
+    echo " --> Installation complete: please run 'ddev restart && ddev bearer init'"
 
 removal_actions:
   - |

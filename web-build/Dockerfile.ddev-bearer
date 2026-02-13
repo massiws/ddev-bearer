@@ -1,6 +1,6 @@
-## #ddev-generated
-
-# Install Bearer from APT repositories
+#ddev-generated
+# Remove the line above if you don't want this file to be overwritten when you run
+# ddev add-on get massiws/bearer
 RUN apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get install -y ca-certificates apt-transport-https \
   && update-ca-certificates \
