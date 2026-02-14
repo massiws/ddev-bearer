@@ -1,6 +1,35 @@
-name: bearer
+name: ddev-bearer
 
 project_files:
-  - docker-compose.bearer.yaml
+  - web-build/Dockerfile.ddev-bearer
+  - commands/web/bearer
 
-ddev_version_constraint: '>= v1.24.3'
+pre_install_actions:
+  - |
+    #ddev-description:Ensure DDEV project is running
+    STATUS=$(ddev describe -j 2>/dev/null | grep -o '"status":"[^"]*"' | head -1 | cut -d'"' -f4)
+    if [ "${STATUS}" != "running" ]; then
+      echo "DDEV is not running for this project (status: ${STATUS}). Please run 'ddev start' and try again."
+      exit 2
+    fi
+  - |
+    #ddev-description:Removing custom config file
+    file="${DDEV_APPROOT}/bearer.yml"
+    if [ -f "${file}" ] && ! grep -q '#ddev-generated' "${file}"; then 
+      echo "${file} needs to be removed but has been modified by the user. Please check it and remove it"
+      exit 2
+    fi
+    rm -f "${file}"
+
+post_install_actions:
+  - |
+    #ddev-description:Installation complete
+    chmod +x "${DDEV_APPROOT}/.ddev/commands/web/bearer"
+    echo " --> Installation complete: please run 'ddev restart && ddev bearer init'"
+
+removal_actions:
+  - |
+    #ddev-description:Removing Bearer add-on
+    rm -f "${DDEV_APPROOT}/bearer.yml"
+    rm -r "${DDEV_APPROOT}/.ddev/commands/web/bearer"
+ddev_version_constraint: '>= v1.24.10'

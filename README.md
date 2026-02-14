@@ -7,41 +7,68 @@
 
 ## Overview
 
-This add-on integrates Bearer into your [DDEV](https://ddev.com/) project.
+[Bearer](https://github.com/bearer/bearer) CLI is a static application security testing (SAST) tool.
+
+It scans your source code and analyzes your data flows to discover, filter and prioritize security and privacy risks, with built in rules to cover the [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [CWE Top 25](https://cwe.mitre.org/top25/archive/2023/2023_top25_list.html).
 
 ## Installation
 
 ```bash
+# Install the add-on
 ddev add-on get massiws/ddev-bearer
+
+# Restart DDEV
 ddev restart
+
+# Generates a default config to `bearer.yml`
+ddev bearer init
 ```
 
-After installation, make sure to commit the `.ddev` directory to version control.
+After installation, you may want to customize the default configuration settings by editing the `bearer.yml` file:
+see [docs](https://docs.bearer.com/reference/config/) for more information.
+
+**Important**: restart DDEV after making changes to the `bearer.yml` file.
+
+Make sure to commit the `.ddev` directory and the `bearer.yml` file to version control.
+
 
 ## Usage
 
-| Command | Description |
-| ------- | ----------- |
-| `ddev describe` | View service status and used ports for Bearer |
-| `ddev logs -s bearer` | Check Bearer logs |
+Display available commands and usage information:
+  ```bash
+  ddev bearer
+  ```
 
-## Advanced Customization
+Scan project using default configuration in `bearer.yml`:
+  ```bash
+  ddev bearer scan .
+  ```
 
-To change the Docker image:
+Scan project only for specified [Severity Levels](https://docs.bearer.com/guides/configure-scan/#limit-severity-levels):
+  ```bash
+  ddev bearer scan . --severity critical,high
+  ```
 
-```bash
-ddev dotenv set .ddev/.env.bearer --bearer-docker-image="ddev/ddev-utilities:latest"
-ddev add-on get massiws/ddev-bearer
-ddev restart
-```
+Scan all project files searching for hardcoded credentials (see [Scanner Types](https://docs.bearer.com/explanations/scanners/):
+  ```bash
+  ddev bearer scan . --scanner=secrets
+  ```
 
-Make sure to commit the `.ddev/.env.bearer` file to version control.
+Scan a specific file or folder, also adding _context_ (see [Bearer Flags](https://docs.bearer.com/reference/commands/#bearer%20scan-flags))
+  ```bash
+  ddev bearer scan <file/path> --context=health
+  ```
 
-All customization options (use with caution):
+Ignore a reported risk adding the fingerprint to your ignore file:
+  ```bash
+  ddev bearer ignore add <fingerprint> --author Mish --comment "Possible false positive"
+  ```
+**TIP**: to avoid specify _author_ each time, you may want to configure your [git username in DDEV globals](https://docs.ddev.com/en/stable/users/extend/in-container-configuration/#git-configuration):
+  ```bash
+  ln -s $HOME/.gitconfig $HOME/.ddev/homeadditions/.gitconfig
+  ```
 
-| Variable | Flag | Default |
-| -------- | ---- | ------- |
-| `BEARER_DOCKER_IMAGE` | `--bearer-docker-image` | `ddev/ddev-utilities:latest` |
+See Bearer documentation for a complete list of [commands](https://docs.bearer.com/reference/commands) and [flags](https://docs.bearer.com/reference/commands/#bearer%20init-flags).
 
 ## Credits
 
