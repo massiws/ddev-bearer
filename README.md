@@ -7,12 +7,9 @@
 
 ## Overview
 
-[Bearer](https://github.com/bearer/bearer) CLI is a static application security testing (SAST) tool that scans your 
-source code and analyzes your data flows to discover, filter and prioritize security and privacy risks.
+[Bearer](https://github.com/bearer/bearer) CLI is a static application security testing (SAST) tool.
 
-This add-on integrates Bearer Scan Service into your [DDEV](https://ddev.com/) project.
-
-Please refer to the [Bearer documentation](https://docs.bearer.com/reference/config/) for a complete list of configuration options.
+It scans your source code and analyzes your data flows to discover, filter and prioritize security and privacy risks, with built in rules to cover the [OWASP Top 10](https://owasp.org/www-project-top-ten/) and [CWE Top 25](https://cwe.mitre.org/top25/archive/2023/2023_top25_list.html).
 
 ## Installation
 
@@ -20,27 +17,58 @@ Please refer to the [Bearer documentation](https://docs.bearer.com/reference/con
 # Install the add-on
 ddev add-on get massiws/ddev-bearer
 
-# Generate default Bearer configuration settings
-ddev restart && ddev bearer init
+# Restart DDEV
+ddev restart
+
+# Generates a default config to `bearer.yml`
+ddev bearer init
 ```
 
-After installation, make sure to commit the `.ddev` directory and the `bearer.yml` file to version control.
+After installation, you may want to customize the default configuration settings by editing the `bearer.yml` file:
+see [docs](https://docs.bearer.com/reference/config/) for more information.
+
+**Important**: restart DDEV after making changes to the `bearer.yml` file.
+
+Make sure to commit the `.ddev` directory and the `bearer.yml` file to version control.
+
 
 ## Usage
 
-| Command                                | Description                                 |
-|----------------------------------------|---------------------------------------------|
-| `ddev bearer`                          | Show help commands                          |
-| `ddev bearer [path] [command] [flags]` | Scan project for security and privacy risks |
+Display available commands and usage information:
+  ```bash
+  ddev bearer
+  ```
+
+Scan project using default configuration in `bearer.yml`:
+  ```bash
+  ddev bearer scan .
+  ```
+
+Scan project only for specified [Severity Levels](https://docs.bearer.com/guides/configure-scan/#limit-severity-levels):
+  ```bash
+  ddev bearer scan . --severity critical,high
+  ```
+
+Scan all project files searching for hardcoded credentials (see [Scanner Types](https://docs.bearer.com/explanations/scanners/):
+  ```bash
+  ddev bearer scan . --scanner=secrets
+  ```
+
+Scan a specific file or folder, also adding _context_ (see [Bearer Flags](https://docs.bearer.com/reference/commands/#bearer%20scan-flags))
+  ```bash
+  ddev bearer scan <file/path> --context=health
+  ```
+
+Ignore a reported risk adding the fingerprint to your ignore file:
+  ```bash
+  ddev bearer ignore add <fingerprint> --author Mish --comment "Possible false positive"
+  ```
+**TIP**: to avoid specify _author_ each time, you may want to configure your [git username in DDEV globals](https://docs.ddev.com/en/stable/users/extend/in-container-configuration/#git-configuration):
+  ```bash
+  ln -s $HOME/.gitconfig $HOME/.ddev/homeadditions/.gitconfig
+  ```
 
 See Bearer documentation for a complete list of [commands](https://docs.bearer.com/reference/commands) and [flags](https://docs.bearer.com/reference/commands/#bearer%20init-flags).
-
-## Advanced Customization
-
-The `bearer.yml` file in the project folder contains the default configuration settings: edit as you like to customize 
-Bearer behavior (see [docs](https://docs.bearer.com/reference/config/)). 
-
-Restart DDEV after making changes.
 
 ## Credits
 
